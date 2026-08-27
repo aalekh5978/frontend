@@ -1,5 +1,5 @@
 // Set this to your Railway public URL, e.g. https://your-app.up.railway.app
-const API_BASE = window.API_BASE || "https://YOUR-RAILWAY-APP.up.railway.app";
+const API_BASE = window.API_BASE || "https://backend-production-d8ee.up.railway.app";
 const $=id=>document.getElementById(id);let data=null;
 function setStatus(t,error=false){$("status").textContent=t;$("status").style.color=error?"#ff7b7b":"#9ca6ba"}
 $("analyze").onclick=async()=>{const url=$("url").value.trim();if(!url)return setStatus("Paste a video URL first.",true);setStatus("Analyzing available formats…");$("result").classList.add("hidden");try{const r=await fetch(`${API_BASE}/api/formats?url=${encodeURIComponent(url)}`);const j=await r.json();if(!r.ok)throw new Error(j.detail||"Analysis failed");data=j;$("thumb").src=j.thumbnail||"";$("title").textContent=j.title;$("meta").textContent=[j.duration?`${Math.round(j.duration)}s`:"",j.uploader||""].filter(Boolean).join(" • ");render();$("result").classList.remove("hidden");setStatus("Choose a format and quality.")}catch(e){setStatus(e.message,true)}};
